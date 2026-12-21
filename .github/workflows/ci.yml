@@ -27,7 +27,8 @@ jobs:
       # Syntax only, no style rules
       - name: YAML syntax
         if: ${{ !cancelled() }}
-        run: git ls-files -z '*.yml' '*.yaml' | xargs -0 pipx run yamllint==1.37.1 -d '{rules: {}}'
+        run: |
+          git ls-files -z '*.yml' '*.yaml' | xargs -0 pipx run yamllint==1.37.1 -d '{rules: {}}'
 
       - name: No committed databases
         if: ${{ !cancelled() }}
