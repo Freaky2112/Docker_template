@@ -1,7 +1,6 @@
-version: latest
 services:
   Web-Video-Download:
-    image: kmb32123/youtube-dl-server
+    image: kmb32123/youtube-dl-server:latest
     volumes:
       - ./youtube-dl/download:/youtube-dl
     ports:

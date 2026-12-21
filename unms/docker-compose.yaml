@@ -1,7 +1,7 @@
 services:
   unms:
     image: nico640/docker-unms:latest
-    restart: always
+    restart: unless-stopped
     ports:
       - 8383:80
       - 8343:443
