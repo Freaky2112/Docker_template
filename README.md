@@ -338,3 +338,4 @@ Feel free to expand this stack, optimize compose files, or add new services.
 ## 📊 Project Status
 
 ![GitHub issues](https://img.shields.io/github/issues/Freaky2112/Scripts?style=flat-square&color=red) ![GitHub last commit](https://img.shields.io/github/last-commit/Freaky2112/Scripts/main?style=flat-square&color=green)
+
