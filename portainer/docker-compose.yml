@@ -11,4 +11,4 @@ services:
       - ./localtime:/etc/localtime:ro
       - ./docker.sock:/var/run/docker.sock:ro
     ports:
-- 9000:9000
+      - 9000:9000

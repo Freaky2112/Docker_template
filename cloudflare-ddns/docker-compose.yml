@@ -4,9 +4,9 @@ services:
     container_name: cloudflare-ddns
     restart: always
     environment:
-      - EMAIL=freaky2112@hotmail.com
+      - EMAIL=your Email address
       - API_KEY=${API_KEY}
-      - ZONE=networkeclipse.com
+      - ZONE=your domain name
       # - SUBDOMAIN=subdomain
       - PROXIED=true
       - RRTYPE=A
