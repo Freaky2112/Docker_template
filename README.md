@@ -1,4 +1,5 @@
-![Contributions](https://img.shields.io/badge/contributions-welcome-orange.svg) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![Stars](https://img.shields.io/github/stars/Freaky2112/Docker_template)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) \
+![Contributions](https://img.shields.io/badge/contributions-welcome-orange.svg) ![Stars](https://img.shields.io/github/stars/Freaky2112/Docker_template)
 
 # 🐳 Docker Compose Homelab Stack
 
