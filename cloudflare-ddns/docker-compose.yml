@@ -1,12 +1,16 @@
 services:
   cloudflare-ddns:
-    image: oznu/cloudflare-ddns:latest
+    image: favonia/cloudflare-ddns:v1
     container_name: cloudflare-ddns
-    restart: always
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [all]
+    security_opt: [no-new-privileges:true]
     environment:
-      - EMAIL=your Email address
-      - API_KEY=${API_KEY}
-      - ZONE=your domain name
-      # - SUBDOMAIN=subdomain
-      - PROXIED=true
-      - RRTYPE=A
+      - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN}
+      - DOMAINS=${DOMAINS}
+      - PROXIED=false
+      - IP6_PROVIDER=none
+
+

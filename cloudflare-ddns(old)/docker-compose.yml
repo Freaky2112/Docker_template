@@ -1,0 +1,12 @@
+services:
+  cloudflare-ddns:
+    image: oznu/cloudflare-ddns:latest
+    container_name: cloudflare-ddns
+    restart: always
+    environment:
+      - EMAIL=your Email address
+      - API_KEY=${API_KEY}
+      - ZONE=your domain name
+      # - SUBDOMAIN=subdomain
+      - PROXIED=true
+      - RRTYPE=A
