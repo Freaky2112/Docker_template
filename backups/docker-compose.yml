@@ -1,0 +1,38 @@
+services:
+  docker-volume-backup:
+    image: offen/docker-volume-backup:v2.51.0
+    container_name: docker-volume-backup
+    restart: unless-stopped
+    environment:
+      AGE_PUBLIC_KEYS: ${AGE_PUBLIC_KEY:?Set AGE_PUBLIC_KEY in .env}
+      BACKUP_COMPRESSION: zst
+      BACKUP_CRON_EXPRESSION: "0 0 2 * * *"
+      BACKUP_FILENAME: "docker-template-%Y-%m-%dT%H-%M-%S.{{ .Extension }}"
+      BACKUP_PRUNING_PREFIX: docker-template-
+      BACKUP_RETENTION_DAYS: "30"
+      TZ: America/Toronto
+    volumes:
+      - type: bind
+        source: ${COMPOSE_ROOT:?Set COMPOSE_ROOT in .env}
+        target: /backup/stacks
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${DOCKER_VOLUMES_PATH:?Set DOCKER_VOLUMES_PATH in .env}
+        target: /backup/docker-volumes
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${NAS_BACKUP_PATH:?Set NAS_BACKUP_PATH in .env}
+        target: /archive
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${NAS_BACKUP_PATH:?Set NAS_BACKUP_PATH in .env}/.nas-mounted
+        target: /run/nas-mounted
+        read_only: true
+        bind:
+          create_host_path: false
+      - /var/run/docker.sock:/var/run/docker.sock:ro
