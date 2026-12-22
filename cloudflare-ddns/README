@@ -1,0 +1,14 @@
+Please dont forgot to change those lines in the docker-compose.yml
+
+      - CLOUDFLARE_API_TOKEN=your api token
+      - DOMAINS=your domain names
+      - PROXIED=true
+
+
+## Options:
+if you have multiple domains, you can separate them with a comma. For example:
+
+      - DOMAINS=example.com,www.example.com,sub.example.com
+
+for proxied, you can set it to true or false depending on whether you want Cloudflare's proxy enabled for your domains.
+use PROXIED=true for web services you want behind Cloudflare, and keep false for VPN, SSH and other non-HTTP traffic. It doesn't change the proxy status of existing records, so change those in the dashboard.
