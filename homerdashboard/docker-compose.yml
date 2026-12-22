@@ -1,7 +1,7 @@
 ---
 services:
   homer:
-    image: b4bz/homer:25.03.1
+    image: b4bz/homer:v26.12.2
     #To build from source, comment previous line and uncomment below
     #build: .
     container_name: homer
