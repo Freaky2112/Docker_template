@@ -1,6 +1,6 @@
 services:
   app:
-    image: 'jc21/nginx-proxy-manager:latest'
+    image: 'jc21/nginx-proxy-manager:v2.0.0'
     container_name: Nginx-Proxy-Manager
     restart: unless-stopped
     ports:
@@ -25,7 +25,7 @@ services:
       - db
 
   db:
-    image: 'jc21/mariadb-aria:latest'
+    image: 'jc21/mariadb-aria:v12.3.4'
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: 'some strong password'
