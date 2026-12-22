@@ -80,6 +80,17 @@ Document management system.
 * Tagging & searching
 * Automated document ingestion
 
+### 🔐 Vaultwarden
+
+Self-hosted Bitwarden-compatible password manager, routed through Traefik over
+HTTPS. See [Vaultwarden setup](./vaultwarden/README.md).
+
+### 💾 Backups
+
+Nightly, age-encrypted archives of Compose files and local Docker volumes to a
+mounted NAS, with 30 days of retention. See [backup setup](./backups/README.md)
+and configure its required host paths and encryption key before starting it.
+
 ---
 
 ### 🔌 NUT (nutweb / nutgui)
