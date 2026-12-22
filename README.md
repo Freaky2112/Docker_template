@@ -91,6 +91,11 @@ Nightly, age-encrypted archives of Compose files and local Docker volumes to a
 mounted NAS, with 30 days of retention. See [backup setup](./backups/README.md)
 and configure its required host paths and encryption key before starting it.
 
+### 🔄 Syncthing
+
+Peer-to-peer file synchronization for your devices. See
+[Syncthing setup](./syncthing/README.md).
+
 ---
 
 ### 🔌 NUT (nutweb / nutgui)
