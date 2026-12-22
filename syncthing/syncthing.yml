@@ -1,0 +1,13 @@
+http:
+  routers:
+    syncthing:
+      rule: Host(`syncthing.homelab.networkeclipse.com`)
+      entryPoints: [websecure]
+      service: syncthing
+      tls:
+        certResolver: cloudflare
+  services:
+    syncthing:
+      loadBalancer:
+        servers:
+          - url: http://172.18.0.1:8384   # your GUI_IP
