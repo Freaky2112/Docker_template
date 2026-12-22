@@ -5,6 +5,9 @@ services:
     #To build from source, comment previous line and uncomment below
     #build: .
     container_name: homer
+    # Optional: Stop the container during backup to avoid file corruption
+    # labels:
+    #   - docker-volume-backup.stop-during-backup=true
     volumes:
       - ./homer/assets/:/www/assets
     ports:

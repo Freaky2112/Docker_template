@@ -1,6 +1,9 @@
 services:
   Web-Video-Download:
     image: kmb32123/youtube-dl-server:latest
+    # Optional: Stop the container during backup to avoid file corruption
+    # labels:
+    #   - docker-volume-backup.stop-during-backup=true
     volumes:
       - ./youtube-dl/download:/youtube-dl
     ports:

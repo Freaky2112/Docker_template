@@ -3,6 +3,9 @@ services:
     image: 'jc21/nginx-proxy-manager:v2.0.0'
     container_name: Nginx-Proxy-Manager
     restart: unless-stopped
+    # Optional: Stop the container during backup to avoid file corruption
+    # labels:
+    #   - docker-volume-backup.stop-during-backup=true
     ports:
       # These ports are in format <host-port>:<container-port>
       - '480:80' # Public HTTP Port
@@ -27,6 +30,9 @@ services:
   db:
     image: 'jc21/mariadb-aria:v12.3.4'
     restart: unless-stopped
+    # Optional: Stop the container during backup to avoid file corruption
+    # labels:
+    #   - docker-volume-backup.stop-during-backup=true
     environment:
       MYSQL_ROOT_PASSWORD: 'some strong password'
       MYSQL_DATABASE: 'npm'

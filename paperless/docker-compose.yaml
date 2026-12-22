@@ -30,12 +30,18 @@ services:
   broker:
     image: docker.io/library/redis:8
     restart: unless-stopped
+    # Optional: Stop the container during backup to avoid file corruption
+    # labels:
+    #   - docker-volume-backup.stop-during-backup=true
     volumes:
       - redisdata:/data
 
   db:
     image: docker.io/library/mariadb:13
     restart: unless-stopped
+    # Optional: Stop the container during backup to avoid file corruption
+    # labels:
+    #   - docker-volume-backup.stop-during-backup=true
     volumes:
       - dbdata:/var/lib/mysql
     environment:
@@ -53,6 +59,9 @@ services:
       - broker
       - gotenberg
       - tika
+    # Optional: Stop the container during backup to avoid file corruption
+    # labels:
+    #   - docker-volume-backup.stop-during-backup=true
     ports:
       - "8888:8000"
     volumes:

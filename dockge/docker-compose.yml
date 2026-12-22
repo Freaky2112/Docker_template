@@ -2,6 +2,9 @@ services:
   dockge:
     image: louislam/dockge:v1.5.0
     restart: unless-stopped
+    # Optional: Stop the container during backup to avoid file corruption
+    # labels:
+    #   - docker-volume-backup.stop-during-backup=true
     ports:
       - 5001:5001
     volumes:

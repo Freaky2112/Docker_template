@@ -2,6 +2,9 @@ services:
   unms:
     image: nico640/docker-unms:latest
     restart: unless-stopped
+    # Optional: Stop the container during backup to avoid file corruption
+    # labels:
+    #   - docker-volume-backup.stop-during-backup=true
     ports:
       - 8383:80
       - 8343:443

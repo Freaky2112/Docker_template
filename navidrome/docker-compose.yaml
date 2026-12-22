@@ -1,0 +1,42 @@
+services:
+  navidrome:
+    image: deluan/navidrome:v0.60.3
+    user: 1000:1000 # should be owner of volumes
+    ports:
+      - "4533:4533"
+    restart: unless-stopped
+    environment:
+      # Optional: put your config options customization here. Examples:
+      ND_LOGLEVEL: debug
+      ND-SESSIONTIMEOUT: 24h
+      ND_MUSICFOLDER: /music
+      ND_DATAFOLDER: /data
+    volumes:
+      - "./data:/data"
+      - "/mnt/music:/music:ro"
+
+# Traefik labels for reverse proxy
+    labels:
+      - "traefik.enable=true"
+
+      # External
+      - "traefik.http.routers.navi-ext.rule=Host(`yourdomain.com`)"
+      - "traefik.http.routers.navi-ext.entrypoints=https"
+      - "traefik.http.routers.navi-ext.tls=true"
+      - "traefik.http.routers.navi-ext.tls.certresolver=cloudflare"
+
+      # Internal
+      - "traefik.http.routers.navi.rule=Host(`yourdomain.com`)"
+      - "traefik.http.routers.navi.entrypoints=https"
+      - "traefik.http.routers.navi.tls=true"
+      - "traefik.http.routers.navi.tls.certresolver=cloudflare"
+
+      # Service
+      - "traefik.http.services.navi.loadbalancer.server.port=4533"
+
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

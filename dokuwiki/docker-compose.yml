@@ -7,6 +7,9 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=America/New_York
+    # Optional: Stop the container during backup to avoid file corruption
+    # labels:
+    #   - docker-volume-backup.stop-during-backup=true
     volumes:
       - ./config:/config
     ports:

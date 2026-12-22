@@ -2,6 +2,9 @@ services:
   webtop:
     image: lscr.io/linuxserver/webtop:latest
     container_name: webtop
+    # Optional: Stop the container during backup to avoid file corruption
+    # labels:
+    #   - docker-volume-backup.stop-during-backup=true
     security_opt:
       - seccomp:unconfined #optional
     environment:

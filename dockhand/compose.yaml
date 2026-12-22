@@ -3,6 +3,9 @@ services:
     image: fnsys/dockhand:v1.0.62
     container_name: dockhand
     restart: unless-stopped
+    # Optional: Stop the container during backup to avoid file corruption
+    # labels:
+    #   - docker-volume-backup.stop-during-backup=true
     ports:
       - 3000:3000
     volumes:
