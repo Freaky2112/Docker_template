@@ -1,6 +1,6 @@
 services:
   cloudflare-ddns:
-    image: favonia/cloudflare-ddns:v1
+    image: favonia/cloudflare-ddns:1
     container_name: cloudflare-ddns
     restart: unless-stopped
     user: "1000:1000"
@@ -10,7 +10,7 @@ services:
     environment:
       - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN}
       - DOMAINS=${DOMAINS}
-      - PROXIED=false
+      - PROXIED=true
+      - TZ=America/Toronto
+      - RECORD_COMMENT=Managed by favonia cloudflare-ddns
       - IP6_PROVIDER=none
-
-
