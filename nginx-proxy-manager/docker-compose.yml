@@ -1,6 +1,6 @@
 services:
   app:
-    image: 'jc21/nginx-proxy-manager:v2.0.0'
+    image: 'jc21/nginx-proxy-manager:2.17.1'
     container_name: Nginx-Proxy-Manager
     restart: unless-stopped
     # Optional: Stop the container during backup to avoid file corruption
