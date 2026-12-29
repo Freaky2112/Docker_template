@@ -1,6 +1,6 @@
 services:
   docker-volume-backup:
-    image: offen/docker-volume-backup:v2.51.0
+    image: offen/docker-volume-backup:v2.52.0
     container_name: docker-volume-backup
     restart: unless-stopped
     environment:
